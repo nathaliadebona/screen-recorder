@@ -6,5 +6,16 @@ escolherBtn.addEventListener('click', async () => {
         audio: true
     });
 
-    console.log(stream);
+    const pedacos = [];
+    const gravador = new MediaRecorder(stream);
+
+    gravador.addEventListener('dataavailable', (event) => {
+        pedacos.push(event.data);
+    });
+
+    gravador.addEventListener('stop', () => {
+        console.log(pedacos);
+    });
+
+    gravador.start();
 });
