@@ -16,7 +16,27 @@ body {
     background-color: var(--cor-fundo);   
 }
 
+h1 {
+    text-align: center;
+}
+
 button {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 0.15rem solid var(--cor-texto);
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
     color: var(--cor-fundo);
     background-color: var(--cor-botao);
+    box-shadow: 0 0.3rem 0 var(--cor-texto);
+    transition: transform 0.1s, box-shadow 0.1s;
+    cursor: pointer;
+}
+
+button:active {
+    box-shadow: 0 0.1rem 0 var(--cor-texto);
+    transform: translateY(0.2rem);  
 }
