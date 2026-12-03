@@ -1,5 +1,5 @@
 const gravarBtn = document.getElementById('gravar-btn');
 
 gravarBtn.addEventListener('click', () => {
-    console.log('Clicou');
+    chrome.tabs.create({url: "recorder.html"});
 });
