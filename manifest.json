@@ -3,6 +3,17 @@
     "name": "screen-recorder",
     "version": "1.0.0",
     "action": {
-        "default_popup": "popup.html"
-    }
+        "default_popup": "popup.html",
+    
+        "default_icon": {
+            "128": "icons/icon128.png",
+            "48": "icons/icon48.png",
+            "16": "icons/icon16.png"
+        }
+    },
+    "icons": {
+        "128": "icons/icon128.png",
+        "48": "icons/icon48.png",
+        "16": "icons/icon16.png"
+    } 
 }
