@@ -60,3 +60,13 @@ button:active {
     box-shadow: 0 0.1rem 0 var(--cor-texto);
     transform: translateY(0.2rem);  
 }
+
+@keyframes piscar {
+    50% {
+        opacity: 0;
+    }
+}
+
+.rec.gravando::before {
+    animation: piscar 1s infinite;
+}

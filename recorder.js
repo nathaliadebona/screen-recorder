@@ -1,4 +1,5 @@
 const escolherBtn = document.getElementById('escolher-btn');
+const indicadorRec = document.getElementById('indicador-rec');
 
 escolherBtn.addEventListener('click', async () => {
     const stream = await navigator.mediaDevices.getDisplayMedia({
@@ -20,7 +21,10 @@ escolherBtn.addEventListener('click', async () => {
         link.href = endereco;
         link.download = 'gravacao.webm';
         link.click();
+
+        indicadorRec.classList.remove('gravando');
     });
 
     gravador.start();
+    indicadorRec.classList.add('gravando');
 });
