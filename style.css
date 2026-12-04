@@ -18,6 +18,12 @@ body {
     background-color: var(--cor-fundo);   
 }
 
+.pagina-gravacao {
+    width: 100%;
+    max-width: 32rem;
+    margin: 3rem auto;
+}
+
 .rec::before {
     content: '';
     width: 0.7rem;
@@ -29,6 +35,7 @@ body {
 .rec {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     font-family: var(--fonte-destaques);
     font-size: 1rem;
