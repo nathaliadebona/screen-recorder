@@ -14,7 +14,12 @@ escolherBtn.addEventListener('click', async () => {
     });
 
     gravador.addEventListener('stop', () => {
-        console.log(pedacos);
+        const video = new Blob(pedacos, { type: 'video/webm' });
+        const endereco = URL.createObjectURL(video);
+        const link = document.createElement('a');
+        link.href = endereco;
+        link.download = 'gravacao.webm';
+        link.click();
     });
 
     gravador.start();
