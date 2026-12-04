@@ -9,8 +9,16 @@ escolherBtn.addEventListener('click', async () => {
             audio: true
         });
 
+        const microfone = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
         const pedacos = [];
-        const gravador = new MediaRecorder(stream);
+        const combinado = new MediaStream([
+            ...stream.getVideoTracks(),
+            ...microfone.getAudioTracks()
+        ]);
+        const gravador = new MediaRecorder(combinado);
 
         gravador.addEventListener('dataavailable', (event) => {
             pedacos.push(event.data);
@@ -28,12 +36,18 @@ escolherBtn.addEventListener('click', async () => {
 
             pararBtn.hidden = true;
             escolherBtn.hidden = false;
+
+            microfone.getTracks().forEach(track => track.stop());
         });
 
         pararBtn.addEventListener('click', () => {
             gravador.stop();
             stream.getTracks().forEach(track => track.stop());
         }, { once: true });
+
+        stream.getVideoTracks()[0].addEventListener('ended', () => {
+            pararBtn.click();
+        });
 
         gravador.start();
         indicadorRec.classList.add('gravando');
