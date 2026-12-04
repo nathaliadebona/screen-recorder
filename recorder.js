@@ -1,5 +1,6 @@
 const escolherBtn = document.getElementById('escolher-btn');
 const indicadorRec = document.getElementById('indicador-rec');
+const pararBtn = document.getElementById('parar-btn');
 
 escolherBtn.addEventListener('click', async () => {
     try {
@@ -24,10 +25,20 @@ escolherBtn.addEventListener('click', async () => {
             link.click();
 
             indicadorRec.classList.remove('gravando');
+
+            pararBtn.hidden = true;
+            escolherBtn.hidden = false;
         });
+
+        pararBtn.addEventListener('click', () => {
+            gravador.stop();
+            stream.getTracks().forEach(track => track.stop());
+        }, { once: true });
 
         gravador.start();
         indicadorRec.classList.add('gravando');
+        pararBtn.hidden = false;
+        escolherBtn.hidden = true;
 
     } catch (erro) {
         console.log(erro);
