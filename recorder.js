@@ -1,8 +1,10 @@
 const escolherBtn = document.getElementById('escolher-btn');
 const indicadorRec = document.getElementById('indicador-rec');
 const pararBtn = document.getElementById('parar-btn');
+const mensagem = document.getElementById('mensagem');
 
 escolherBtn.addEventListener('click', async () => {
+    mensagem.textContent = '';
     try {
         const stream = await navigator.mediaDevices.getDisplayMedia({
             video: true,
@@ -38,6 +40,7 @@ escolherBtn.addEventListener('click', async () => {
             escolherBtn.hidden = false;
 
             microfone.getTracks().forEach(track => track.stop());
+            mensagem.textContent = 'Gravação concluída! O vídeo está na sua pasta de downloads.';
         });
 
         pararBtn.addEventListener('click', () => {
@@ -56,5 +59,6 @@ escolherBtn.addEventListener('click', async () => {
 
     } catch (erro) {
         console.log(erro);
+        mensagem.textContent = 'A gravação não começou. Clique em "Escolher tela" de novo e permita o uso do microfone.';
     }
 });
