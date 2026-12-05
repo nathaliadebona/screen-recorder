@@ -2,6 +2,7 @@ const escolherBtn = document.getElementById('escolher-btn');
 const indicadorRec = document.getElementById('indicador-rec');
 const pararBtn = document.getElementById('parar-btn');
 const mensagem = document.getElementById('mensagem');
+const usarMicrofone = document.getElementById('usar-microfone');
 
 escolherBtn.addEventListener('click', async () => {
     mensagem.textContent = '';
@@ -11,15 +12,23 @@ escolherBtn.addEventListener('click', async () => {
             audio: true
         });
 
-        const microfone = await navigator.mediaDevices.getUserMedia({
-            audio: true
-        });
+        let microfone;
+
+        if (usarMicrofone.checked) {
+            microfone = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+        }
 
         const pedacos = [];
-        const combinado = new MediaStream([
-            ...stream.getVideoTracks(),
-            ...microfone.getAudioTracks()
-        ]);
+        const faixas = [...stream.getVideoTracks()];
+
+        if (microfone) {
+            faixas.push(...microfone.getAudioTracks());
+        }
+
+        const combinado = new MediaStream(faixas);
+
         const gravador = new MediaRecorder(combinado);
 
         gravador.addEventListener('dataavailable', (event) => {
@@ -39,7 +48,10 @@ escolherBtn.addEventListener('click', async () => {
             pararBtn.hidden = true;
             escolherBtn.hidden = false;
 
-            microfone.getTracks().forEach(track => track.stop());
+            if (microfone) {
+                microfone.getTracks().forEach(track => track.stop());
+            }
+            
             mensagem.textContent = 'Gravação concluída! O vídeo está na sua pasta de downloads.';
         });
 
