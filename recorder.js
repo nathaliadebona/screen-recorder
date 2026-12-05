@@ -27,11 +27,24 @@ escolherBtn.addEventListener('click', async () => {
             });
         }
 
+        const mesa = new AudioContext();
+        const saida = mesa.createMediaStreamDestination();
+
+        if (stream.getAudioTracks().length > 0) {
+            const somDoComputador = mesa.createMediaStreamSource(stream);
+            somDoComputador.connect(saida);
+        }
+
+        if (microfone) {
+            const suaVoz = mesa.createMediaStreamSource(microfone);
+            suaVoz.connect(saida);
+        }
+
         const pedacos = [];
         const faixas = [...stream.getVideoTracks()];
 
-        if (microfone) {
-            faixas.push(...microfone.getAudioTracks());
+        if (stream.getAudioTracks().length > 0 || microfone) {
+            faixas.push(...saida.stream.getAudioTracks());
         }
 
         const combinado = new MediaStream(faixas);
@@ -61,6 +74,8 @@ escolherBtn.addEventListener('click', async () => {
             if (microfone) {
                 microfone.getTracks().forEach(track => track.stop());
             }
+
+            mesa.close();
             
             mensagem.textContent = 'Gravação concluída! Clique em "Baixar vídeo" para fazer o download da gravação.';
         });
