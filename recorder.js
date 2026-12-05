@@ -4,10 +4,12 @@ const pararBtn = document.getElementById('parar-btn');
 const mensagem = document.getElementById('mensagem');
 const usarMicrofone = document.getElementById('usar-microfone');
 const previa = document.getElementById('previa');
+const baixarLink = document.getElementById('baixar-link');
 
 escolherBtn.addEventListener('click', async () => {
     mensagem.textContent = '';
     previa.hidden = true;
+    baixarLink.hidden = true;
 
     let stream;
 
@@ -43,13 +45,12 @@ escolherBtn.addEventListener('click', async () => {
         gravador.addEventListener('stop', () => {
             const video = new Blob(pedacos, { type: 'video/webm' });
             const endereco = URL.createObjectURL(video);
-            const link = document.createElement('a');
-            link.href = endereco;
-            link.download = 'retrorec.webm';
-            link.click();
 
             previa.src = endereco; 
             previa.hidden = false;
+
+            baixarLink.href = endereco;
+            baixarLink.hidden = false;
 
             indicadorRec.classList.remove('gravando');
 
