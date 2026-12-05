@@ -69,6 +69,22 @@ Funcionalidades planejadas, ainda não implementadas:
 - Pré-visualizar o vídeo e cortar o início e o fim
 - Transcrever o áudio
 
+## Prints
+
+### Popup
+O ícone abre um controle remoto com um único botão.
+
+<img src="screenshots/popup.png" width="420" alt="Popup do RetroRec aberto pelo ícone da extensão, com o título e o botão Gravar">
+
+### Antes de gravar
+
+![Página de gravação com o passo a passo, a opção Gravar com microfone marcada e o botão Escolher tela](screenshots/pagina.png)
+
+### Gravando
+O "REC" pisca e o botão passa a ser o de parar.
+
+![Página durante a gravação, com o indicador REC piscando e o botão Parar gravação](screenshots/gravando.png)
+
 ## Licença
 
 [MIT](LICENSE)
