@@ -1,6 +1,6 @@
 # RetroRec 📼
 
-Uma extensão do Chrome para gravar a tela com a sua voz: a pessoa escolhe uma aba, uma janela ou um monitor, grava e o vídeo é baixado automaticamente. O visual é inspirado em filmadoras antigas.
+Uma extensão do Chrome para gravar a tela, com ou sem a sua voz: a pessoa escolhe uma aba, uma janela ou um monitor, grava e o vídeo é baixado automaticamente. O visual é inspirado em filmadoras antigas.
 
 Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript puro (sem frameworks) e Manifest V3.
 
@@ -8,7 +8,10 @@ Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript pu
 
 - Popup que funciona como um controle remoto: o botão "Gravar" abre a página de gravação em uma nova aba
 - Escolha do que gravar pela janela do próprio Chrome: aba, janela ou tela inteira (inclusive com mais de um monitor)
-- Gravação da imagem escolhida junto com a voz, pelo microfone
+- Gravação com a voz pelo microfone ou sem áudio, conforme a opção "Gravar com microfone" (marcada por padrão)
+- Passo a passo curto na própria página de gravação
+- Avisos na tela quando o vídeo é baixado ou quando a gravação não consegue começar
+- Se a gravação falhar, o compartilhamento de tela é encerrado
 - Indicador "REC" que pisca enquanto a gravação acontece
 - Parar pelo botão da página ou pela barra de compartilhamento do Chrome
 - Download automático do vídeo em `.webm` ao final
@@ -28,16 +31,15 @@ Não precisa instalar dependências.
 ## Como usar
 
 1. Clique no ícone da extensão e depois em **Gravar**.
-2. Na página que abrir, clique em **Escolher tela**.
-3. Selecione o que quer gravar e permita o uso do microfone.
+2. Na página que abrir, deixe **Gravar com microfone** marcado ou desmarque para gravar sem áudio.
+3. Clique em **Escolher tela**, selecione o que quer gravar e, se pedir, permita o uso do microfone.
 4. Para terminar, clique em **Parar gravação**.
-5. O arquivo `gravacao.webm` vai para a pasta de downloads. Para assistir, arraste o arquivo para uma aba do Chrome.
+5. O arquivo `retrorec.webm` vai para a pasta de downloads. Para assistir, arraste o arquivo para uma aba do Chrome.
 
 ## Limitações
 
-- O vídeo leva apenas o som do microfone: o som do computador ainda não é gravado
-- Sem a permissão do microfone, a gravação não começa
-- Cancelar a escolha de tela ou negar o microfone ainda não mostra uma mensagem na página
+- O único áudio gravado é o do microfone: o som do computador ainda não é gravado
+- Com a opção do microfone marcada, a gravação não começa sem a permissão de uso
 - Em alguns players, o `.webm` gerado pode não mostrar a duração nem permitir avançar o vídeo
 
 ## Tecnologias
