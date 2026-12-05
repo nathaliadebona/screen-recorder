@@ -1,6 +1,7 @@
 {
     "manifest_version": 3,
-    "name": "screen-recorder",
+    "name": "RetroRec",
+    "description": "Extensão para gravação de tela",
     "version": "1.0.0",
     "action": {
         "default_popup": "popup.html",

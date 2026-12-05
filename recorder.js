@@ -43,7 +43,7 @@ escolherBtn.addEventListener('click', async () => {
             const endereco = URL.createObjectURL(video);
             const link = document.createElement('a');
             link.href = endereco;
-            link.download = 'gravacao.webm';
+            link.download = 'retrorec.webm';
             link.click();
 
             indicadorRec.classList.remove('gravando');

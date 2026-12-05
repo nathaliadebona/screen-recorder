@@ -1,4 +1,4 @@
-# Screen Recorder 📼
+# RetroRec 📼
 
 Uma extensão do Chrome para gravar a tela com a sua voz: a pessoa escolhe uma aba, uma janela ou um monitor, grava e o vídeo é baixado automaticamente. O visual é inspirado em filmadoras antigas.
 
