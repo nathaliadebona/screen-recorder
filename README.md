@@ -1,6 +1,6 @@
 # RetroRec 📼
 
-Uma extensão do Chrome para gravar a tela, com ou sem a sua voz: a pessoa escolhe uma aba, uma janela ou um monitor, grava e o vídeo é baixado automaticamente. O visual é inspirado em filmadoras antigas.
+Uma extensão do Chrome para gravar a tela, com ou sem a sua voz: a pessoa escolhe uma aba, uma janela ou um monitor, grava, assiste a uma prévia e decide se quer baixar o vídeo. O visual é inspirado em filmadoras antigas.
 
 Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript puro (sem frameworks) e Manifest V3.
 
@@ -10,11 +10,12 @@ Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript pu
 - Escolha do que gravar pela janela do próprio Chrome: aba, janela ou tela inteira (inclusive com mais de um monitor)
 - Gravação com a voz pelo microfone ou sem áudio, conforme a opção "Gravar com microfone" (marcada por padrão)
 - Passo a passo curto na própria página de gravação
-- Avisos na tela quando o vídeo é baixado ou quando a gravação não consegue começar
+- Avisos na tela quando a gravação termina ou quando não consegue começar
 - Se a gravação falhar, o compartilhamento de tela é encerrado
 - Indicador "REC" que pisca enquanto a gravação acontece
 - Parar pelo botão da página ou pela barra de compartilhamento do Chrome
-- Download automático do vídeo em `.webm` ao final
+- Prévia do vídeo na própria página ao terminar a gravação
+- Download em `.webm` somente quando a pessoa clica em **Baixar vídeo**
 - O microfone é desligado assim que a gravação termina
 
 ## Como instalar
@@ -34,13 +35,15 @@ Não precisa instalar dependências.
 2. Na página que abrir, deixe **Gravar com microfone** marcado ou desmarque para gravar sem áudio.
 3. Clique em **Escolher tela**, selecione o que quer gravar e, se pedir, permita o uso do microfone.
 4. Para terminar, clique em **Parar gravação**.
-5. O arquivo `retrorec.webm` vai para a pasta de downloads. Para assistir, arraste o arquivo para uma aba do Chrome.
+5. Assista à prévia na própria página.
+6. Se gostar, clique em **Baixar vídeo** para salvar o arquivo `retrorec.webm`. Para gravar de novo, clique em **Escolher tela**.
 
 ## Limitações
 
 - O único áudio gravado é o do microfone: o som do computador ainda não é gravado
 - Com a opção do microfone marcada, a gravação não começa sem a permissão de uso
-- Em alguns players, o `.webm` gerado pode não mostrar a duração nem permitir avançar o vídeo
+- Na prévia e em alguns players, o `.webm` gerado pode não mostrar a duração nem permitir avançar o vídeo
+- A prévia não fica salva: ao gravar de novo ou fechar a página, o vídeo que não foi baixado é perdido
 
 ## Tecnologias
 
@@ -56,7 +59,7 @@ manifest.json     Configuração da extensão
 popup.html        Janela que abre pelo ícone
 popup.js          Abre a página de gravação
 recorder.html     Página de gravação
-recorder.js       Captura, gravação e download
+recorder.js       Captura, gravação, prévia e download
 style.css         Estilos do popup e da página, com cores e fonte em variáveis
 icons/            Ícones em 16, 48 e 128 px
 ```
@@ -66,7 +69,7 @@ icons/            Ícones em 16, 48 e 128 px
 Funcionalidades planejadas, ainda não implementadas:
 
 - Misturar a voz com o som do computador
-- Pré-visualizar o vídeo e cortar o início e o fim
+- Cortar o início e o fim do vídeo
 - Transcrever o áudio
 
 ## Prints
@@ -84,6 +87,11 @@ O ícone abre um controle remoto com um único botão.
 O "REC" pisca e o botão passa a ser o de parar.
 
 ![Página durante a gravação, com o indicador REC piscando e o botão Parar gravação](screenshots/gravando.png)
+
+### Prévia
+Ao terminar, o vídeo aparece na página, com o botão para baixar.
+
+![Prévia do vídeo gravado em um player, com o botão Baixar vídeo e a mensagem de gravação concluída](screenshots/previa.png)
 
 ## Licença
 
