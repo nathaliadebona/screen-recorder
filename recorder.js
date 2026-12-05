@@ -6,8 +6,11 @@ const usarMicrofone = document.getElementById('usar-microfone');
 
 escolherBtn.addEventListener('click', async () => {
     mensagem.textContent = '';
+
+    let stream;
+
     try {
-        const stream = await navigator.mediaDevices.getDisplayMedia({
+        stream = await navigator.mediaDevices.getDisplayMedia({
             video: true,
             audio: true
         });
@@ -71,6 +74,10 @@ escolherBtn.addEventListener('click', async () => {
 
     } catch (erro) {
         console.log(erro);
-        mensagem.textContent = 'A gravação não começou. Clique em "Escolher tela" de novo e permita o uso do microfone.';
+        mensagem.textContent = 'A gravação não começou. Clique em "Escolher tela" de novo e permita o uso do microfone ou desmarque "Gravar com microfone" para gravar sem áudio.';
+    
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+        }
     }
 });
