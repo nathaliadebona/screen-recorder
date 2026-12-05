@@ -62,7 +62,7 @@ escolherBtn.addEventListener('click', async () => {
                 microfone.getTracks().forEach(track => track.stop());
             }
             
-            mensagem.textContent = 'Gravação concluída! O vídeo está na sua pasta de downloads.';
+            mensagem.textContent = 'Gravação concluída! Clique em "Baixar vídeo" para fazer o download da gravação.';
         });
 
         pararBtn.addEventListener('click', () => {

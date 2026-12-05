@@ -41,6 +41,16 @@ body {
     font-size: 1rem;
 }
 
+@keyframes piscar {
+    50% {
+        opacity: 0;
+    }
+}
+
+.rec.gravando::before {
+    animation: piscar 1s infinite;
+}
+
 h1 {
     font-family: var(--fonte-destaques);
     font-size: 2.2rem;
@@ -76,7 +86,7 @@ h1 {
     cursor: pointer;
 }
 
-button {
+button, .botao {
     width: 100%;
     padding: 0.9rem 1rem;
     border: 0.15rem solid var(--cor-texto);
@@ -92,24 +102,30 @@ button {
     cursor: pointer;
 }
 
-button:active {
+button:active, .botao:active {
     box-shadow: 0 0.1rem 0 var(--cor-texto);
     transform: translateY(0.2rem);  
-}
-
-@keyframes piscar {
-    50% {
-        opacity: 0;
-    }
-}
-
-.rec.gravando::before {
-    animation: piscar 1s infinite;
 }
 
 .mensagem {
     margin-top: 1.5rem;
     text-align: center;
     font-size: 1rem;
+}
+
+video {
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.botao {
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+.botao[hidden] {
+    display: none;
 }
 
