@@ -3,9 +3,11 @@ const indicadorRec = document.getElementById('indicador-rec');
 const pararBtn = document.getElementById('parar-btn');
 const mensagem = document.getElementById('mensagem');
 const usarMicrofone = document.getElementById('usar-microfone');
+const previa = document.getElementById('previa');
 
 escolherBtn.addEventListener('click', async () => {
     mensagem.textContent = '';
+    previa.hidden = true;
 
     let stream;
 
@@ -45,6 +47,9 @@ escolherBtn.addEventListener('click', async () => {
             link.href = endereco;
             link.download = 'retrorec.webm';
             link.click();
+
+            previa.src = endereco; 
+            previa.hidden = false;
 
             indicadorRec.classList.remove('gravando');
 
