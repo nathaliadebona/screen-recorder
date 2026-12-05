@@ -1,6 +1,6 @@
 # RetroRec 📼
 
-Uma extensão do Chrome para gravar a tela, com ou sem a sua voz: a pessoa escolhe uma aba, uma janela ou um monitor, grava, assiste a uma prévia e decide se quer baixar o vídeo. O visual é inspirado em filmadoras antigas.
+Uma extensão do Chrome para gravar a tela, com a sua voz, o som do computador, os dois juntos ou sem áudio: a pessoa escolhe uma aba, uma janela ou um monitor, grava, assiste a uma prévia e decide se quer baixar o vídeo. O visual é inspirado em filmadoras antigas.
 
 Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript puro (sem frameworks) e Manifest V3.
 
@@ -8,7 +8,10 @@ Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript pu
 
 - Popup que funciona como um controle remoto: o botão "Gravar" abre a página de gravação em uma nova aba
 - Escolha do que gravar pela janela do próprio Chrome: aba, janela ou tela inteira (inclusive com mais de um monitor)
-- Gravação com a voz pelo microfone ou sem áudio, conforme a opção "Gravar com microfone" (marcada por padrão)
+- Gravação da voz pelo microfone, conforme a opção "Gravar com microfone" (marcada por padrão)
+- Gravação do som do computador, ativando o áudio na janela de compartilhamento do Chrome
+- Voz e som do computador misturados em uma única faixa de áudio
+- Gravação sem som quando nenhuma das opções de áudio está ativa
 - Passo a passo curto na própria página de gravação
 - Avisos na tela quando a gravação termina ou quando não consegue começar
 - Se a gravação falhar, o compartilhamento de tela é encerrado
@@ -16,7 +19,7 @@ Pensado e construído como projeto de aprendizado, com HTML, CSS e JavaScript pu
 - Parar pelo botão da página ou pela barra de compartilhamento do Chrome
 - Prévia do vídeo na própria página ao terminar a gravação
 - Download em `.webm` somente quando a pessoa clica em **Baixar vídeo**
-- O microfone é desligado assim que a gravação termina
+- O microfone e o misturador de áudio são desligados assim que a gravação termina
 
 ## Como instalar
 
@@ -32,15 +35,16 @@ Não precisa instalar dependências.
 ## Como usar
 
 1. Clique no ícone da extensão e depois em **Gravar**.
-2. Na página que abrir, deixe **Gravar com microfone** marcado ou desmarque para gravar sem áudio.
-3. Clique em **Escolher tela**, selecione o que quer gravar e, se pedir, permita o uso do microfone.
+2. Na página que abrir, deixe **Gravar com microfone** marcado ou desmarque para gravar sem a sua voz.
+3. Clique em **Escolher tela** e selecione o que quer gravar. Para incluir o som do computador, ative a opção de áudio nessa janela. Se o Chrome pedir, permita o uso do microfone.
 4. Para terminar, clique em **Parar gravação**.
 5. Assista à prévia na própria página.
 6. Se gostar, clique em **Baixar vídeo** para salvar o arquivo `retrorec.webm`. Para gravar de novo, clique em **Escolher tela**.
 
 ## Limitações
 
-- O único áudio gravado é o do microfone: o som do computador ainda não é gravado
+- A opção de áudio do computador depende do que é compartilhado e do sistema operacional: no Windows, ela aparece para guias e para a tela inteira
+- Sem fones de ouvido, o microfone pode captar o som das caixas e causar eco na gravação
 - Com a opção do microfone marcada, a gravação não começa sem a permissão de uso
 - Na prévia e em alguns players, o `.webm` gerado pode não mostrar a duração nem permitir avançar o vídeo
 - A prévia não fica salva: ao gravar de novo ou fechar a página, o vídeo que não foi baixado é perdido
@@ -49,7 +53,7 @@ Não precisa instalar dependências.
 
 - HTML5, CSS3 (Flexbox, variáveis CSS, `@keyframes`) e JavaScript puro (`async/await`, `try...catch`)
 - Extensão do Chrome com Manifest V3 (`action`, `chrome.tabs`)
-- `getDisplayMedia`, `getUserMedia`, `MediaStream` e `MediaRecorder`
+- `getDisplayMedia`, `getUserMedia`, `MediaStream`, `MediaRecorder` e Web Audio API (`AudioContext`)
 - [VT323](https://fonts.google.com/specimen/VT323) (Google Fonts)
 
 ## Estrutura do projeto
@@ -68,7 +72,6 @@ icons/            Ícones em 16, 48 e 128 px
 
 Funcionalidades planejadas, ainda não implementadas:
 
-- Misturar a voz com o som do computador
 - Cortar o início e o fim do vídeo
 - Transcrever o áudio
 
