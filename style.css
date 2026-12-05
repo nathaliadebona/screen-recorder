@@ -47,6 +47,30 @@ h1 {
     text-align: center;
 }
 
+.instrucoes {
+    margin-bottom: 1.5rem;
+    padding-left: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.microfone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.microfone input {
+    accent-color: var(--cor-botao);
+}
+
+.microfone label {
+    cursor: pointer;
+}
+
 button {
     width: 100%;
     padding: 0.9rem 1rem;
@@ -84,19 +108,3 @@ button:active {
     font-size: 1rem;
 }
 
-.microfone {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3rem;
-    margin-bottom: 1.5rem;
-    font-size: 1rem;
-}
-
-.microfone input {
-    accent-color: var(--cor-botao);
-}
-
-.microfone label {
-    cursor: pointer;
-}
