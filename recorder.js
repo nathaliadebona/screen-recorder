@@ -50,6 +50,7 @@ escolherBtn.addEventListener('click', async () => {
 
             pararBtn.hidden = true;
             escolherBtn.hidden = false;
+            usarMicrofone.disabled = false;
 
             if (microfone) {
                 microfone.getTracks().forEach(track => track.stop());
@@ -71,6 +72,7 @@ escolherBtn.addEventListener('click', async () => {
         indicadorRec.classList.add('gravando');
         pararBtn.hidden = false;
         escolherBtn.hidden = true;
+        usarMicrofone.disabled = true;
 
     } catch (erro) {
         console.log(erro);

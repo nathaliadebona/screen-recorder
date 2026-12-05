@@ -71,6 +71,11 @@ h1 {
     cursor: pointer;
 }
 
+.microfone input:disabled + label {
+    opacity: 0.5;
+    cursor: pointer;
+}
+
 button {
     width: 100%;
     padding: 0.9rem 1rem;
